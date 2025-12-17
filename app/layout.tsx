@@ -3,16 +3,17 @@ import "./globals.css";
 
 const title = "BrandBooster AI — всё гениальное просто";
 const description = "Контент-платформа на AI с трендами, референсами и сценариями для быстрого роста в соцсетях.";
-const baseUrl = "https://brandbooster.ai";
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://brand-booster-ai.vercel.app";
 
 export const metadata: Metadata = {
   title,
   description,
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(siteUrl),
   openGraph: {
     title,
     description,
-    url: baseUrl,
+    url: siteUrl,
     type: "website",
     locale: "ru_RU",
     siteName: "BrandBooster AI"
@@ -29,9 +30,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@context": "https://schema.org",
     "@type": "Organization",
     name: "BrandBooster AI",
-    url: baseUrl,
+    url: siteUrl,
     description,
-    logo: `${baseUrl}/logo.png`
+    logo: `${siteUrl}/logo.png`
   };
 
   return (
