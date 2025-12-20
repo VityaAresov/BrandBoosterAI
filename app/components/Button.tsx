@@ -1,7 +1,7 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import clsx from "clsx";
 import Link from "next/link";
-import { type ButtonHTMLAttributes } from "react";
+import { type AnchorHTMLAttributes, type ButtonHTMLAttributes } from "react";
 
 const buttonStyles = cva(
   "inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
@@ -24,21 +24,37 @@ const buttonStyles = cva(
   }
 );
 
-type ButtonProps = VariantProps<typeof buttonStyles> &
-  ButtonHTMLAttributes<HTMLButtonElement> & {
-    asChild?: boolean;
-    href?: string;
+type CommonProps = VariantProps<typeof buttonStyles> & {
+  className?: string;
+};
+
+type AnchorButtonProps = CommonProps &
+  AnchorHTMLAttributes<HTMLAnchorElement> & {
+    href: string;
   };
 
-export function Button({ variant, size, className, asChild, href, ...props }: ButtonProps) {
-  const Comp = asChild && href ? Link : href ? Link : "button";
+type NativeButtonProps = CommonProps &
+  ButtonHTMLAttributes<HTMLButtonElement> & {
+    href?: undefined;
+  };
+
+type ButtonProps = AnchorButtonProps | NativeButtonProps;
+
+export function Button({ variant, size, className, href, ...props }: ButtonProps) {
+  if (href) {
+    return (
+      <Link
+        href={href}
+        className={clsx(buttonStyles({ variant, size }), className)}
+        {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
+      />
+    );
+  }
 
   return (
-    // @ts-expect-error — Link and button share needed props
-    <Comp
-      href={href}
+    <button
       className={clsx(buttonStyles({ variant, size }), className)}
-      {...props}
+      {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}
     />
   );
 }
