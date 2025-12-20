@@ -1,6 +1,6 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import clsx from "clsx";
-import Link from "next/link";
+import Link, { type LinkProps } from "next/link";
 import { type AnchorHTMLAttributes, type ButtonHTMLAttributes } from "react";
 
 const buttonStyles = cva(
@@ -30,7 +30,7 @@ type CommonProps = VariantProps<typeof buttonStyles> & {
 
 type AnchorButtonProps = CommonProps &
   AnchorHTMLAttributes<HTMLAnchorElement> & {
-    href: string;
+    href: LinkProps["href"];
   };
 
 type NativeButtonProps = CommonProps &
