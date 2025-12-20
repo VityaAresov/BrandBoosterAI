@@ -2,6 +2,7 @@
 
 import clsx from "clsx";
 import Link from "next/link";
+import type { Route } from "next";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
 const baseStyles =
@@ -48,16 +49,30 @@ export function Button({
   ...props
 }: ButtonProps) {
   if (href) {
-    const isInternal = href.startsWith("/") || href.startsWith("#");
-    if (isInternal) {
+    const isHash = href.startsWith("#");
+    const isInternalRoute = href.startsWith("/");
+
+    if (isInternalRoute) {
       return (
         <Link
-          href={href}
+          href={href as Route}
           className={clsx(baseStyles, variants[variant], sizes[size], className)}
           {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
         >
           {children}
         </Link>
+      );
+    }
+
+    if (isHash) {
+      return (
+        <a
+          href={href}
+          className={clsx(baseStyles, variants[variant], sizes[size], className)}
+          {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
+        >
+          {children}
+        </a>
       );
     }
 
