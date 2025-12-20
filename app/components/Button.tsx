@@ -29,8 +29,8 @@ type CommonProps = VariantProps<typeof buttonStyles> & {
 };
 
 type AnchorButtonProps = CommonProps &
-  AnchorHTMLAttributes<HTMLAnchorElement> & {
-    href: LinkProps["href"];
+  Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
+    href: string | LinkProps["href"];
   };
 
 type NativeButtonProps = CommonProps &
@@ -42,6 +42,16 @@ type ButtonProps = AnchorButtonProps | NativeButtonProps;
 
 export function Button({ variant, size, className, href, ...props }: ButtonProps) {
   if (href) {
+    if (typeof href === "string") {
+      return (
+        <a
+          href={href}
+          className={clsx(buttonStyles({ variant, size }), className)}
+          {...(props as AnchorHTMLAttributes<HTMLAnchorElement>)}
+        />
+      );
+    }
+
     return (
       <Link
         href={href}
